@@ -3,10 +3,12 @@
   "version": "5.0.0",
   "description": "API Backend - NIKER OS v5.0",
   "main": "server.js",
-  "type": "module",
   "scripts": {
-    "start": "node server.js",
-    "dev": "node --watch server.js"
+    "start": "node --env-file=.env server.js",
+    "dev": "node --env-file=.env --watch server.js"
+  },
+  "engines": {
+    "node": ">=20.6"
   },
   "dependencies": {
     "express": "^4.18.2",

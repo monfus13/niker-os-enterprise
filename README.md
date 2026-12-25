@@ -4,31 +4,16 @@
 
 ## 📊 Características
 
-✅ **Backend Robusto**
-- API REST completa con Node.js + Express
-- Autenticación JWT + Permisos por rol
-- Base de datos JSON con validación
-- Auditoría de operaciones
-- Cálculo automático de IVA y márgenes
+✅ **Copilotitu**
+- Modo comercial con contexto resumido de inventario y actividad
+- Modo desarrollo con lectura de documentación y archivos de repositorios públicos de GitHub
+- Clave del proveedor guardada únicamente en el backend
+- Sin respuestas simuladas: requiere configurar proveedor y modelo
 
-✅ **Frontend Sin Modales**
-- Interfaz cyberpunk profesional
-- Formularios integrados en UI (NO pop-ups)
-- Tablas editables con agregar/eliminar en línea
-- Dashboard con estadísticas en tiempo real
-- Responsive para PC y móvil
-
-✅ **Sistema de Ventas Completo**
-- Múltiples precios (compra, lista, sugerido)
-- Compras con carrito dinámico
-- Inventario por color/talle/lote
-- Facturas retail + mayorista
-- Facturas AFIP automáticas
-
-✅ **Aplicación Móvil**
-- React Native compilada a APK
-- Funcionalidad completa de ventas
-- Sincronización con servidor
+⚠️ **Estado del proyecto**
+- El frontend incluye el acceso web a Copilotitu; los demás módulos comerciales todavía requieren implementación.
+- No hay proyecto Android ni APK compilable en este repositorio.
+- La facturación AFIP requiere integración y autorización reales; el endpoint actual no las proporciona.
 
 ## 🚀 Inicio Rápido
 
@@ -37,33 +22,44 @@
 git clone https://github.com/monfus13/niker-os-enterprise.git
 cd niker-os-enterprise
 
-# 2. Backend
-cd backend && npm install && npm start
+# 2. Configurar y arrancar backend (Node.js 20.6+)
+cd backend && npm install
+cp .env.example .env
+# Editar .env: definir un JWT_SECRET aleatorio de 32+ caracteres,
+# GEMINI_API_KEY y GEMINI_MODEL disponibles para tu cuenta.
+npm start
 # → http://localhost:3000/api/health
 
 # 3. Frontend (nueva terminal)
 cd frontend && npm install && npm run dev
 # → http://localhost:3001
-
-# 4. Mobile (nueva terminal)
-cd mobile && npm install && npm start
 ```
 
-## 📱 Credenciales Demo
+El proveedor configurado es Gemini. La disponibilidad de modelos, límites y precios
+depende de la cuenta y puede cambiar; verifica la cuota antes de usarlo. Las consultas
+comerciales y el contexto enviado desde repositorios se envían al proveedor para generar
+respuestas. El modo de desarrollo solo admite repositorios públicos de GitHub y está
+sujeto a sus límites de lectura anónima.
+La integración se basa en la API de Gemini y el SDK JavaScript público de
+[Google Gen AI](https://github.com/googleapis/js-genai); el acceso a repositorios usa la
+[API pública de GitHub](https://docs.github.com/en/rest/repos/contents).
+
+## 🔑 Acceso local
 
 ```
 Email: admin@niker.com
 Password: admin
 ```
 
-## 🏗️ Estructura
+Estas cuentas se crean en una base nueva para pruebas locales; reemplázalas y gestiona
+usuarios de producción antes de operar con datos reales.
+
+## 🏗️ Estructura actual
 
 ```
 niker-os-enterprise/
-├── backend/          (API + Base de datos)
-├── frontend/         (Web sin modales)
-├── mobile/           (APK Android/iOS)
-└── docs/            (Documentación)
+├── backend/          (API + persistencia JSON local)
+└── frontend/         (Web de acceso a Copilotitu)
 ```
 
 ---
